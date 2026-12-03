@@ -1,4 +1,4 @@
-// esp32-s3-ws4-caravan-mini v1.2.0
+// esp32-s3-ws4-caravan-mini v1.2.1
 /* Two extras that use the TF card:
  *  - measurements as CSV (/data.csv), one line per interval, for graphing later
  *  - settings backup and restore (/settings.json), so a flash erase isn't fatal

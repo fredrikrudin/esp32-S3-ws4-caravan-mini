@@ -1,4 +1,4 @@
-<!-- esp32-s3-ws4-caravan-mini v1.2.0 -->
+<!-- esp32-s3-ws4-caravan-mini v1.2.1 -->
 # Translations
 
 The display texts are written in English in the code. Translations are gettext

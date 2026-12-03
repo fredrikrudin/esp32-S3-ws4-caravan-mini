@@ -1,4 +1,4 @@
-// esp32-s3-ws4-caravan-mini v1.2.0
+// esp32-s3-ws4-caravan-mini v1.2.1
 /* RuuviTag BLE advertisement decoding (data formats 5 and 3) */
 #include "app.h"
 
