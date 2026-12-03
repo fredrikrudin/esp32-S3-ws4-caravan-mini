@@ -1,7 +1,7 @@
 <!-- esp32-s3-ws4-caravan-mini v1.1.0 -->
 # esp32-s3-ws4-caravan-mini
 
-**Version 1.0.0** - the first release of the mini firmware. What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
+**Version 1.1.0** - the power button, the charger's status line and a safer battery mode. What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
 
 [![CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE.md) Free for non-commercial use - see [License](#license). Written with the help of Claude (Anthropic's AI).
 
@@ -16,6 +16,15 @@ What is left is Victron (battery, solar, chargers, inverter), RuuviTags, the wea
 web page, with less code, fewer Bluetooth connections and more free memory, so it runs steadily
 while the bigger firmware's switching features mature. Both use the same settings in flash: Victron
 devices, RuuviTags, WiFi and the web password carry over in either direction.
+
+## What's new in 1.1
+
+- **Power button**: a double press switches the board off, a single press wakes the screen. See [Power and battery](#power-and-battery).
+- **Charger status**: the board reads the charger chip's status line, so a board that is charging is never taken for one running on its battery. Shown under Settings → Device → Power.
+- **Truly off when the battery is empty**: the battery power is switched off, instead of the board lying asleep and draining the cell.
+- **Probe card** (Settings → Device → SD card) can no longer switch off a board that runs on its battery.
+- **Touch check at start**: if the touch controller comes up without its configuration (a known quirk of this board), it is reset again.
+- Since 1.0: up to 5 remembered WiFi networks, WiFi channels 12 and 13, Settings cards that fold, and a quicker switch to battery mode.
 
 ## Screens
 
@@ -59,7 +68,7 @@ device gone quiet, WiFi lost, strong wind, and optionally the SD card. Threshold
 external power turns the display into a local instrument: WiFi off, Bluetooth listening once every 6 minutes, the screen dimmed until touched,
 the last readings kept on screen and a "Running on battery" banner along the
 bottom. At your threshold it closes the log, unmounts the card and switches off. A double press on
-the power button switches the board off too.
+the power button switches the board off too. See [Power and battery](#power-and-battery).
 
 **Screen saver**: after 30 s without touch, a 96-pixel clock and an SOC bar on a dimmed screen.
 
@@ -103,23 +112,51 @@ To adjust the look, change these lines at the top of `ui_saver.cpp`:
 #define SAVER_LOW_SOC 20          // below this % the bar turns red
 ```
 
-**Warnings and alarms** appear as a banner on the Home page and at the top of the web page: battery SOC below your thresholds, battery voltage out of range, inverter alarms, a Victron device gone quiet, WiFi lost, strong wind and SD card trouble. Thresholds are set under Settings → Alarms, and a new alarm can wake the screen saver.
+## Web page
 
 A **web page** shows everything on the display. At the top is **Power**, laid out like the display's Power tab: chargers on the left, the battery monitor in the middle, the AC side on the right and the DC loads below, with lines that light up and move while energy flows. Below it are the temperatures and the weather side by side, then the charts of the last 24 hours and 10 minutes, the warnings and the board battery. It only shows; nothing can be switched from it. Open **`http://caravan.local/`** (or the board's IP, shown under Settings → WiFi) on a phone, tablet or computer on the same WiFi. The page adapts to the screen: one column on a phone, two or three on a tablet or PC. It is one fixed file that the browser keeps; after that it fetches `/json` every 30 seconds (every 2 minutes once left alone; **Update** fetches at once) and draws itself, so the board does little work per update. If the board doesn't answer, the page says so and keeps the last values. The same data is available to scripts and Home Assistant at `/json`, and the recent log at `/log`. `sh tools/webpreview/build.sh` runs the page on a PC with example data (add `sv` for Swedish).
 
 The web server can be switched off entirely under **Settings → Connect → Web page**, which frees
 the memory the page building uses. Otherwise, under **Settings → Web page** you can name the page (default "Caravan") and set a password; the page then asks for it once (the login lasts 30 days, or until the board restarts or the password changes). Scripts can use `/json?key=<password>`. Leave the password empty for no login. The page uses plain HTTP, so the password keeps casual visitors on the same WiFi out, but is not strong security. The address follows the name: a page called "Cabby 620" is at `http://cabby-620.local/` (lower case, spaces become dashes, å ä ö become a a o). Without a name it is `caravan.local`, set by `MDNS_NAME` in `app.h`.
 
-After 30 seconds without touch, a screen saver shows a dim clock and lowers the backlight. A tap wakes it.
+## Power and battery
+
+**Running on the onboard battery:** with a LiPo in the board's connector and "Keep running on the
+battery" switched on under Settings → Device → Power (on by default), losing external power turns the display into
+a local instrument: WiFi off, Bluetooth
+listening once every 6 minutes so the readings stay current, the screen dimmed until touched and a "Running on battery" banner along the bottom with the charge left. At the threshold
+you set (20% by default) it closes the log, unmounts the card and switches the battery power off.
+Plugging power back in restarts the board so both radios come up cleanly. A 1200 mAh cell lasts
+roughly 10–15 hours. The charger's own status line tells the board when it is charging, so a board
+on USB power is not taken for one on battery.
+
+**The power button** (BAT_PWR, on the side): on battery it switches the board on. A **double press**
+switches it off: on battery the power is cut, on USB power the board sleeps until the button is
+pressed again. A single press wakes the screen. (From Waveshare's V4.0 schematic: the battery
+reaches the board only while this button is held or the CH32 chip holds `SYS_EN` high, which the
+firmware does from the moment it starts.)
+
+**How the board knows** it has lost external power: the USB connection goes away, or the cell
+voltage falls (more than 0.12 V within a minute, or below 4.05 V), but never while the charger
+says it is charging. It goes back to normal when USB returns, the charger starts charging or the
+voltage rises again. The `BATT:` lines in the log show the voltage, `USB=`, `charger=` and
+`key=` (the power button): the place to look if it ever switches at the wrong moment.
+
+**Shut down** (Settings → Device → System) puts the board to sleep with the backlight off; the
+reset button starts it again. On battery, a double press on the power button is better: it cuts
+the battery power completely.
+
+**The red LED** on the back is wired straight to the 3.3 V supply, so it is lit whenever the
+board has power. The firmware can't switch it off.
 
 ## Version numbers
 
 The version is `FW_VERSION` in `app.h`. It is shown under Settings → Device → About, on the
 web page and in the first log line, and every file carries it on its first line as a comment
-(`// esp32-s3-ws4-caravan-mini v1.0.0`). To change it everywhere at once:
+(`// esp32-s3-ws4-caravan-mini v1.1.0`). To change it everywhere at once:
 
 ```
-python3 tools/set_version.py 1.0.1
+python3 tools/set_version.py 1.1.1
 ```
 
 Versions are numbered **1.MINOR.PATCH**: fixes raise the last number (1.0.1, 1.0.2 ...),
@@ -181,7 +218,7 @@ Everything is in one flat folder. `app.h` holds the shared configuration, data t
 | `lang_tables.h` | The built-in translations, generated from `lang/*.po` by `tools/i18n.py` |
 | `font_latin1.c` | The Latin-1 letters (å ä ö é ü ...) missing from LVGL's built-in fonts, used when translated |
 | `lang/` | `caravan.pot` (the texts to translate) and one `.po` file per language |
-| `tools/` | `i18n.py` (template and built-in tables), `gen_font_latin1.py` (the fonts), `set_version.py` (the version, everywhere), `screenshots/` (the README images, rendered on a PC) |
+| `tools/` | `i18n.py` (template and built-in tables), `gen_font_latin1.py` and `gen_font_weather.py` (the fonts), `set_version.py` (the version, everywhere), `web_gz.py` (compresses the web page), `screenshots/` (the README images, rendered on a PC), `webpreview/` (the web page on a PC with example data) |
 | `screen-*.png` | Screenshots for this README, rendered by `tools/screenshots` |
 | `memory.md` | Notes and plan for lowering memory use and latency |
 | `CHANGELOG.md` | What changed in each version |
@@ -268,29 +305,15 @@ Switch on **Settings → SD card** to also append everything to `/caravan.log` o
 
 **Measurements as CSV:** switch on "Log measurements" to append a line to `/data.csv` every 1, 5, 15 or 60 minutes: time, SOC, battery voltage/current/power, solar power and yield, the three RuuviTag temperatures and outside temperature. A `data.csv` with other columns (written by the full caravan firmware) is renamed `data-old.csv` first, so the columns always match the header. Download it from `/files` and open it in a spreadsheet.
 
-**Running on the onboard battery:** with a LiPo in the board's connector and "Keep running on the
-battery" switched on under Settings → Device → Power (on by default), losing external power turns the display into
-a local instrument: WiFi off, Bluetooth
-listening once every 6 minutes so the readings stay current, the screen dimmed until touched and a "Running on battery" banner along the bottom with the charge left. At the threshold
-you set (20% by default) it closes the log, unmounts the card and switches the battery power off.
-Plugging power back in restarts the board so both radios come up cleanly. A 1200 mAh cell lasts
-roughly 10–15 hours. The charger's own status line tells the board when it is charging, so a board
-on USB power is not taken for one on battery.
-
-**The power button** (BAT_PWR, on the side): on battery it switches the board on. A **double press**
-switches it off: on battery the power is cut, on USB power the board sleeps until the button is
-pressed again. A single press wakes the screen. (From Waveshare's V4.0 schematic: the battery
-reaches the board only while this button is held or the CH32 chip holds `SYS_EN` high, which the
-firmware does from the moment it starts.)
-
-**Restart, shut down, full reset:** the System section at the end of Settings. Each asks for confirmation. Shutting down puts the board into deep sleep with the backlight off; the reset button wakes it. A full reset erases every setting, so back up to the card first.
+**Restart, shut down, full reset:** the System section at the end of Settings. Each asks for confirmation. Shutting down is described under [Power and battery](#power-and-battery). A full reset erases every setting, so back up to the card first.
 
 **Settings backup:** "Back up settings" writes everything to `/settings.json` on the card, including WiFi and Victron encryption keys, so keep the card safe. "Restore" reads it back and restarts the board, which is the quick way back after an accidental flash erase.
 
 ## Hardware notes
 
 - **Backlight** PWM comes from the CH32V003 and is inverted on this board (0 = full brightness, 255 = off). This is handled in `set_backlight()`.
-- **TF card**: on the V4 board the slot works over **SPI** (SCK GPIO2, MOSI GPIO1, MISO GPIO4), with chip select handled on the board. Waveshare's own `10_LVGL_SD` example uses SD_MMC and does not work on this revision (error `0x107`, `send_op_cond` timeout). Settings → SD card → **Probe card** tries both modes and every expander bit if a card is ever not found.
+- **TF card**: on the V4 board the slot works over **SPI** (SCK GPIO2, MOSI GPIO1, MISO GPIO4), with chip select handled on the board. Waveshare's own `10_LVGL_SD` example uses SD_MMC and does not work on this revision (error `0x107`, `send_op_cond` timeout). Settings → SD card → **Probe card** tries both modes and every expander bit if a card is ever not found. Probing never touches EXIO5 (`SYS_EN`), which keeps the battery power switched on.
+- **Power** (from Waveshare's V4.0 schematic, details in [BOARD_NOTES.md](BOARD_NOTES.md)): the charger is an ETA6098 whose status line reaches the CH32V003 as EXIO0, the power button can be read on GPIO16, and EXIO5 (`SYS_EN`) holds the battery power on. The red LED is hard-wired to 3.3 V.
 - **Victron**: enable *Instant readout via Bluetooth* in VictronConnect and copy the encryption key from *Product info*.
 - **Bluetooth**: the mini only listens. Victron and RuuviTag data come from advertisements, so the board never connects to or pairs with anything.
 - **Weather** uses plain HTTP. HTTPS needs about 40 kB of internal RAM in one piece, which GFX Library 1.5.3 leaves no room for; with 1.6 there is room (61 kB largest block), but plain HTTP works and keeps that memory for the rest.
@@ -304,6 +327,10 @@ firmware does from the moment it starts.)
 | Victron device shows "Wrong key" | Key mistyped, or it changed in VictronConnect |
 | Victron device shows "No signal" | Out of range, or Instant readout switched off |
 | Image shifted down (tab bar too low) | The RGB panel lost sync, usually at startup or under heavy load. Press reset. The pixel clock is 10 MHz and the panel uses bounce buffers (`BOUNCE_LINES` in `board.cpp`, 10 lines with GFX Library 1.6 or later). If it happens often, set `BOUNCE_LINES` to 20: still about 40 kB less than GFX 1.5.3 |
+| Board switches off soon after USB is unplugged | The LiPo is nearly empty, or "Keep running on the battery" is off (Settings → Device → Power). The `BATT:` log lines show the voltage and what the charger says |
+| WiFi scan finds no networks, or not yours | A network on channel 12 or 13 needs `WIFI_COUNTRY` in `app.h` to allow it ("SE" gives channels 1–13). Otherwise tap Scan again: the scan now drops a failing connection attempt first |
+| Touch does not respond after a start | Restart. The boot log shows `GT911 ... (empty)` when the touch controller came up without its configuration; the firmware resets it up to twice |
+| Red LED on the back always lit | Normal: it is wired to the power supply and can't be switched off |
 
 ## License
 
