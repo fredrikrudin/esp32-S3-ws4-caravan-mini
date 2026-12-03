@@ -1,4 +1,4 @@
-// esp32-s3-ws4-caravan-mini v1.0
+// esp32-s3-ws4-caravan-mini v1.1.0
 /* Settings tab: WiFi, web page password, weather location, RuuviTags, display, sensor scan interval.
    The Victron section lives in ui_victron_settings.cpp. */
 #include "app.h"
@@ -69,10 +69,10 @@ static void forget_btn_cb(lv_event_t *e) {
   bool gone = wifi_forget(ssid);
   UNLOCK();
   if (gone) {
-    lv_label_set_text_fmt(lbl_wifi_status, "Forgot %s", ssid);
+    lv_label_set_text_fmt(lbl_wifi_status, "Left %s: no longer remembered", ssid);
     (lv_textarea_set_text)(ta_pass, "");
   } else {
-    lv_label_set_text(lbl_wifi_status, "Choose a remembered network to forget");
+    lv_label_set_text(lbl_wifi_status, "Choose a remembered network to leave");
   }
   wifi_ui_refresh();
 }
@@ -400,10 +400,11 @@ static void update_lipo_label(bool read_now = true) {
     lv_label_set_text(lbl_lipo, "Onboard battery: none connected (running on external power)");
     return;
   }
+  int st = board_charger_stat();
   lv_label_set_text_fmt(lbl_lipo, "Onboard battery: %d%%  (%d.%02d V)%s\n%s", pct, (int)v, (int)(v * 100) % 100,
                         chg ? TR("  " LV_SYMBOL_CHARGE " charging") : "",
-                        sw6106_present() ? TR("SW6106 found: light-load shutdown disabled")
-                                         : TR("No SW6106 on this board"));
+                        st == 1 ? TR("Charger: charging") : st == 0 ? TR("Charger: not charging (full, or no USB power)")
+                                                                     : TR("Charger: no reading"));
 }
 
 static void lipo_refresh_cb(lv_event_t *e) {
@@ -415,7 +416,7 @@ static lv_obj_t *lbl_battmode, *sl_battpct;
 static void update_battmode_label() {
   lv_label_set_text_fmt(lbl_battmode,
                         feat_battmode
-                          ? "On battery: WiFi off, sensors read every 5 minutes, screen dimmed until touched.\nShuts down at %d%%."
+                          ? "On battery: WiFi off, sensors read every 6 minutes, screen dimmed until touched.\nShuts down at %d%%."
                           : TR("Battery mode off: the board keeps running normally until the cell is flat."),
                         batt_shutdown_pct);
 }
@@ -716,7 +717,7 @@ void build_settings_tab() {
 
   row = make_row(sec, LV_FLEX_ALIGN_START);
   make_btn(row, LV_SYMBOL_OK " Connect", connect_btn_cb);
-  make_btn(row, LV_SYMBOL_TRASH " Forget", forget_btn_cb);
+  make_btn(row, LV_SYMBOL_CLOSE " Leave", forget_btn_cb);
   lbl_wifi_status = lv_label_create(row);
   lv_obj_set_flex_grow(lbl_wifi_status, 1);
   lv_label_set_long_mode(lbl_wifi_status, LV_LABEL_LONG_WRAP);

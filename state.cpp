@@ -1,4 +1,4 @@
-// esp32-s3-ws4-caravan-mini v1.0
+// esp32-s3-ws4-caravan-mini v1.1.0
 /* Shared state, settings loading and small helpers */
 #include "app.h"
 
@@ -27,7 +27,7 @@ volatile bool feat_web = true;      // the web server runs unless switched off
 volatile bool feat_sdlog = false;   // logging to the TF card is off until switched on
 volatile bool feat_perflog = false;
 volatile bool feat_serial = false;
-volatile bool feat_battmode = false;  // off until switched on
+volatile bool feat_battmode = true;  // keep running on the LiPo (needs a cell fitted)
 volatile uint8_t batt_shutdown_pct = 20;
 volatile bool feat_csv = false;     // measurement logging is off until switched on
 volatile uint8_t csv_interval_min = 5;
@@ -81,7 +81,7 @@ void load_cfg() {
   if (prefs.getBytesLength("splash") == sizeof(splash_cfg)) prefs.getBytes("splash", &splash_cfg, sizeof(splash_cfg));
   if (!splash_cfg.text[0]) strlcpy(splash_cfg.text, "CABBY", sizeof(splash_cfg.text));
 
-  feat_battmode = prefs.getUChar("battmode", 0);
+  feat_battmode = prefs.getUChar("battmode", 1);  // on: a board without a cell is not affected
   batt_shutdown_pct = constrain(prefs.getUChar("battpct", 20), 5, 60);
 
   scan_interval_s = constrain(prefs.getUShort("scan_s", SCAN_MIN_S), SCAN_MIN_S, SCAN_MAX_S);  // "scanint" (1-10 s) is no longer read

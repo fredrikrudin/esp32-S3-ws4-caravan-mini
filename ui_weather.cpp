@@ -1,4 +1,4 @@
-// esp32-s3-ws4-caravan-mini v1.0
+// esp32-s3-ws4-caravan-mini v1.1.0
 /* Weather tab: NTP clock, current weather, 3-day forecast.
    Also moves WiFi/weather results from the network task into the UI. */
 #include "app.h"

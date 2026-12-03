@@ -1,7 +1,7 @@
-<!-- esp32-s3-ws4-caravan-mini v1.0 -->
+<!-- esp32-s3-ws4-caravan-mini v1.1.0 -->
 # esp32-s3-ws4-caravan-mini
 
-**Version 1.0** - the first release of the mini firmware. What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
+**Version 1.0.0** - the first release of the mini firmware. What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
 
 [![CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE.md) Free for non-commercial use - see [License](#license). Written with the help of Claude (Anthropic's AI).
 
@@ -56,20 +56,21 @@ battery SOC below your thresholds, battery voltage out of range, inverter alarms
 device gone quiet, WiFi lost, strong wind, and optionally the SD card. Thresholds are under Settings → Device → Alarms, and a new alarm can wake the screen.
 
 **Running on the onboard battery**: with a LiPo fitted and the setting switched on, losing
-external power turns the display into a local instrument: WiFi off, Bluetooth listening once every 5 minutes, the screen dimmed until touched,
+external power turns the display into a local instrument: WiFi off, Bluetooth listening once every 6 minutes, the screen dimmed until touched,
 the last readings kept on screen and a "Running on battery" banner along the
-bottom. At your threshold it closes the log, unmounts the card and sleeps.
+bottom. At your threshold it closes the log, unmounts the card and switches off. A double press on
+the power button switches the board off too.
 
 **Screen saver**: after 30 s without touch, a 96-pixel clock and an SOC bar on a dimmed screen.
 
 ## Settings
 
 Settings has its own row of tabs, so no page is more than a couple of screens long.
-Each page is a column of cards.
+Each page is a column of cards that start folded: tap a card's heading to open it, tap again to fold it.
 
 | Page | Cards |
 |---|---|
-| **Connect** | **WiFi** (scan, password, status, up to 5 remembered networks, Forget) &middot; **Web page** (run the server, name, password) &middot; **Weather location** |
+| **Connect** | **WiFi** (scan, password, status, up to 5 remembered networks, Leave) &middot; **Web page** (run the server, name, password) &middot; **Weather location** |
 | **Sensors** | **Temperature** (up to 3 RuuviTags) &middot; **Victron devices** (add, name, encryption key, live status) &middot; **Sensor scan interval** (and Scan now) |
 | **Device** | **Language** (English, Svenska) &middot; **Power** (onboard LiPo, battery mode and its shutdown threshold) &middot; **Display** (brightness, screen saver brightness) &middot; **Alarms** (thresholds, wake the screen, SD warning) &middot; **SD card** (mount, eject, probe, logs, CSV, backup) &middot; **Debug** (serial monitor, performance log) &middot; **About** &middot; **System** (restart, shut down, full reset) |
 
@@ -115,11 +116,14 @@ After 30 seconds without touch, a screen saver shows a dim clock and lowers the 
 
 The version is `FW_VERSION` in `app.h`. It is shown under Settings → Device → About, on the
 web page and in the first log line, and every file carries it on its first line as a comment
-(`// esp32-s3-ws4-caravan-mini v1.0`). To change it everywhere at once:
+(`// esp32-s3-ws4-caravan-mini v1.0.0`). To change it everywhere at once:
 
 ```
-python3 tools/set_version.py 1.1
+python3 tools/set_version.py 1.0.1
 ```
+
+Versions are numbered **1.MINOR.PATCH**: fixes raise the last number (1.0.1, 1.0.2 ...),
+new features raise the middle one and reset the last (1.1.0, 1.2.0 ...).
 
 Run it without a number after adding a file, to tag the new file with the current version.
 Every change gets an entry in [CHANGELOG.md](CHANGELOG.md).
@@ -132,7 +136,7 @@ Every change gets an entry in [CHANGELOG.md](CHANGELOG.md).
    - **WiFi:** tap Scan, pick your network, enter the password, tap Connect. Each network that connects is
      remembered (up to 5, for example home and the caravan): the board joins whichever is in range,
      the strongest if several are, and looks again a minute after losing the connection. Picking a
-     remembered network fills in its password; **Forget** removes the one chosen in the list.
+     remembered network fills in its password; **Leave** removes the one chosen in the list.
    - **Weather location:** type a city (or `City, Country`) and tap Set.
    - **RuuviTags:** pick a tag from the list, tap Add and give it a name. Up to 3 tags; tap one in the list to rename or delete it.
    - **Victron devices:** pick a device, tap Add, then enter a name and its 32-character encryption key.
@@ -160,7 +164,6 @@ Everything is in one flat folder. `app.h` holds the shared configuration, data t
 | `ble.cpp` | Bluetooth scanning |
 | `ruuvi.cpp` | RuuviTag decoding |
 | `victron.cpp` | Victron decryption and decoding |
-| `sw6106.cpp` | Power bank controller keep-alive, where fitted |
 | `ui_common.cpp` | Tabs, keyboard, widget helpers, timers |
 | `ui_home.cpp` | Home tab (start page) |
 | `ui_power.cpp` | Power tab |
@@ -266,11 +269,19 @@ Switch on **Settings → SD card** to also append everything to `/caravan.log` o
 **Measurements as CSV:** switch on "Log measurements" to append a line to `/data.csv` every 1, 5, 15 or 60 minutes: time, SOC, battery voltage/current/power, solar power and yield, the three RuuviTag temperatures and outside temperature. A `data.csv` with other columns (written by the full caravan firmware) is renamed `data-old.csv` first, so the columns always match the header. Download it from `/files` and open it in a spreadsheet.
 
 **Running on the onboard battery:** with a LiPo in the board's connector and "Keep running on the
-battery" switched on under Settings → Device → Power, losing external power turns the display into
+battery" switched on under Settings → Device → Power (on by default), losing external power turns the display into
 a local instrument: WiFi off, Bluetooth
-listening once every 5 minutes so the readings stay current, the screen dimmed until touched and a "Running on battery" banner along the bottom with the charge left. At the threshold
-you set (20% by default) it closes the log, unmounts the card and sleeps. Plugging power back in
-restarts the board so both radios come up cleanly. A 1200 mAh cell lasts roughly 10–15 hours.
+listening once every 6 minutes so the readings stay current, the screen dimmed until touched and a "Running on battery" banner along the bottom with the charge left. At the threshold
+you set (20% by default) it closes the log, unmounts the card and switches the battery power off.
+Plugging power back in restarts the board so both radios come up cleanly. A 1200 mAh cell lasts
+roughly 10–15 hours. The charger's own status line tells the board when it is charging, so a board
+on USB power is not taken for one on battery.
+
+**The power button** (BAT_PWR, on the side): on battery it switches the board on. A **double press**
+switches it off: on battery the power is cut, on USB power the board sleeps until the button is
+pressed again. A single press wakes the screen. (From Waveshare's V4.0 schematic: the battery
+reaches the board only while this button is held or the CH32 chip holds `SYS_EN` high, which the
+firmware does from the moment it starts.)
 
 **Restart, shut down, full reset:** the System section at the end of Settings. Each asks for confirmation. Shutting down puts the board into deep sleep with the backlight off; the reset button wakes it. A full reset erases every setting, so back up to the card first.
 
