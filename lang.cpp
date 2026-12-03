@@ -1,4 +1,4 @@
-// esp32-s3-ws4-caravan-mini v1.1.0
+// esp32-s3-ws4-caravan-mini v1.2.0
 /* Language: English (the text in the code) or a built-in translation.
  *
  * Translations are gettext .po files in lang/ (lang/sv.po ...), edited with

@@ -1,4 +1,4 @@
-// esp32-s3-ws4-caravan-mini v1.1.0
+// esp32-s3-ws4-caravan-mini v1.2.0
 /* Settings tab: WiFi, web page password, weather location, RuuviTags, display, sensor scan interval.
    The Victron section lives in ui_victron_settings.cpp. */
 #include "app.h"
