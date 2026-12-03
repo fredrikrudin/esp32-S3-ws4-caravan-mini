@@ -1,4 +1,4 @@
-// esp32-s3-ws4-caravan-mini v1.0
+// esp32-s3-ws4-caravan-mini v1.1.0
 /* Victron BLE Instant Readout.
    Needs "Instant readout via Bluetooth" enabled in VictronConnect,
    and the device's encryption key (Product info -> Encryption data). */
@@ -88,7 +88,7 @@ const char *vic_alarm_text(uint16_t a) {
 }
 
 bool vic_fresh(const VicData &d, uint32_t now) {
-  /* on battery Bluetooth scans only every 5 minutes: keep showing the last
+  /* on battery Bluetooth scans only every 6 minutes: keep showing the last
      readings rather than letting everything go stale in between */
   if (power_on_battery()) return d.last_seen != 0;
   return d.last_seen && now - d.last_seen < sensor_stale_ms(VIC_STALE_MS);

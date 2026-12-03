@@ -1,4 +1,4 @@
-// esp32-s3-ws4-caravan-mini v1.0
+// esp32-s3-ws4-caravan-mini v1.1.0
 /* Network task (core 0, never touches LVGL): WiFi, NTP, Open-Meteo weather.
    It also does all flash writes the UI asks for, so they happen in one place. */
 #include "app.h"

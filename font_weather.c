@@ -1,4 +1,4 @@
-// esp32-s3-ws4-caravan-mini v1.0
+// esp32-s3-ws4-caravan-mini v1.1.0
 /* font_weather_24: weather symbols for the start page, 24 px, 4 bpp, rendered from
  * Font Awesome Free 6.7.2 (fa-solid-900.ttf). Font Awesome Free: icons CC BY 4.0,
  * font SIL OFL 1.1, https://fontawesome.com/license/free

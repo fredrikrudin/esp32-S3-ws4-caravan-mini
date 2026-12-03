@@ -1,4 +1,4 @@
-<!-- esp32-s3-ws4-caravan-mini v1.0 -->
+<!-- esp32-s3-ws4-caravan-mini v1.1.0 -->
 # Memory and latency optimisation
 
 Notes on how to lower internal RAM use and improve touch response and smoothness.

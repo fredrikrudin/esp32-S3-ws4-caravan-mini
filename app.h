@@ -1,4 +1,4 @@
-// esp32-s3-ws4-caravan-mini v1.0
+// esp32-s3-ws4-caravan-mini v1.1.0
 #pragma once
 /*
  * esp32-s3-ws4-caravan-mini - shared declarations
@@ -97,7 +97,7 @@ LV_FONT_DECLARE(font_clock_96)
 /* Firmware version. Bump the minor number when something user-visible changes,
    the major when the settings format does. Shown in Settings -> About, on the
    web page and in the first log line. */
-#define FW_VERSION "1.0"
+#define FW_VERSION "1.1.0"
 
 #define MDNS_NAME "caravan"         // web page at http://caravan.local/ (until renamed)
 #define DEFAULT_WEB_NAME "Caravan"  // title of the web page until renamed in Settings
@@ -361,6 +361,10 @@ void board_init();  // IO expander, touch, display, LVGL
 void set_backlight(uint8_t pct);
 /* Onboard LiPo, measured by the CH32 chip. false = no battery connected. */
 bool board_battery(float *volts, int *percent, bool *charging);
+int board_charger_stat();    // charger status pin: 1 charging, 0 not, -1 no reading
+void board_release_power();  // release SYS_EN: on battery the board switches off
+void power_key_service();    // loop(): the power button (GPIO16)
+#define POWER_KEY_GPIO 16    // SYS_OUT on the V4.0 schematic: low while the power button is pressed
 
 /* net.cpp */
 void net_start();                     // starts the network task (WiFi, NTP, weather, flash writes)
@@ -396,7 +400,7 @@ const char *vic_status(const VicData &d, uint8_t type, uint32_t now);
 void ble_start();
 void ble_scan_service();          // call from loop()
 #define WIFI_COUNTRY "SE"  // WiFi channels 1-13 (any EU code gives the same channels)
-#define BATT_SCAN_S 300  // on the LiPo: one Bluetooth scan every 5 minutes
+#define BATT_SCAN_S SCAN_MAX_S  // on the LiPo: one Bluetooth scan every 6 minutes, the longest
 void ble_pause_scan(bool pause);  // stop scanning (while WiFi joins, before deep sleep)
 
 /* sdlog.cpp (log to Serial, to a ring buffer readable at /log, and to the TF card) */
@@ -421,10 +425,6 @@ int sd_log_delete_old();
 void sd_list_files(String &out);
 fs::FS &sd_fs();  // the mounted card (SD mode or SPI mode)
 
-/* sw6106.cpp (power bank controller, where fitted) */
-void sw6106_begin();
-void sw6106_service();  // call from loop(): keep-alive against light-load shutdown
-bool sw6106_present();
 
 /* watchdog.cpp: restarts the board if loop() hangs, and says where it was */
 void watchdog_begin();             // in setup(), after log_begin()
@@ -481,7 +481,8 @@ lv_obj_t *make_row(lv_obj_t *parent, lv_flex_align_t main_align);
 lv_obj_t *make_btn(lv_obj_t *parent, const char *txt, lv_event_cb_t cb);
 lv_obj_t *make_ta(lv_obj_t *parent, const char *placeholder, void (*on_ready)() = nullptr, bool hex = false);
 lv_obj_t *make_heading(lv_obj_t *parent, const char *txt);
-lv_obj_t *make_section(lv_obj_t *parent, const char *title);  // card with a heading, for Settings
+lv_obj_t *make_section(lv_obj_t *parent, const char *title);  // folding card with a heading, for Settings; returns its body
+extern bool sections_start_open;  // cards start open (screenshots), otherwise folded
 lv_obj_t *make_switch_row(lv_obj_t *parent, const char *text, bool on, lv_event_cb_t cb);
 lv_obj_t *make_grey_label(lv_obj_t *parent);
 lv_obj_t *make_slider(lv_obj_t *parent, int min, int max, int val, lv_event_cb_t cb);
@@ -527,6 +528,7 @@ void victron_settings_refresh(const VicCfg *cfg, const VicData *dat, const VicSe
 void build_saver();
 void saver_timer_cb(lv_timer_t *t);
 void saver_show_now();  // dim to the screen saver at once (battery mode)
+void saver_wake();      // back from the screen saver (the power button)
 
 /* ================================================================== */
 /* Translation of text given to LVGL                                  */
