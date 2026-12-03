@@ -1,4 +1,4 @@
-# esp32-s3-ws4-caravan-mini v1.1.0
+# esp32-s3-ws4-caravan-mini v1.2.0
 import sys, glob, os, numpy as np
 from PIL import Image
 d = sys.argv[1]

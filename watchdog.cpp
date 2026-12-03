@@ -1,4 +1,4 @@
-// esp32-s3-ws4-caravan-mini v1.1.0
+// esp32-s3-ws4-caravan-mini v1.2.0
 /* Watchdog for the main loop.
  *
  * The screen, the web server and most of the services run in loop(). If one of

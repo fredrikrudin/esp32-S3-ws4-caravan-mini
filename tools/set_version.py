@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# esp32-s3-ws4-caravan-mini v1.1.0
+# esp32-s3-ws4-caravan-mini v1.2.0
 """Sets the version of esp32-s3-ws4-caravan-mini everywhere.
 
   python3 tools/set_version.py 1.1

@@ -1,4 +1,4 @@
-# esp32-s3-ws4-caravan-mini v1.1.0
+# esp32-s3-ws4-caravan-mini v1.2.0
 # Swedish translation of the esp32-s3-ws4-caravan-mini display.
 # Edit with Poedit, then run: python3 tools/i18n.py build
 msgid ""
@@ -240,7 +240,7 @@ msgid "Scanning..."
 msgstr "Söker..."
 
 #, c-format
-#: net.cpp:139 net.cpp:503
+#: net.cpp:139 net.cpp:512
 msgid ""
 "Connected to %s\n"
 "IP %s"
@@ -282,58 +282,58 @@ msgstr "Hittades inte: %s"
 msgid "Location: %s"
 msgstr "Plats: %s"
 
-#: net.cpp:401
+#: net.cpp:410
 msgid "no answer"
 msgstr "inget svar"
 
-#: net.cpp:402
+#: net.cpp:411
 msgid "network not found"
 msgstr "nätverket hittades inte"
 
-#: net.cpp:405
+#: net.cpp:414
 msgid "wrong password or handshake timeout"
 msgstr "fel lösenord eller tidsgräns vid inloggning"
 
-#: net.cpp:408
+#: net.cpp:417
 msgid "weak signal / timeout"
 msgstr "svag signal / tidsgräns"
 
-#: net.cpp:410
+#: net.cpp:419
 msgid "router refused the connection"
 msgstr "routern nekade anslutningen"
 
-#: net.cpp:460
+#: net.cpp:469
 msgid "No remembered network in range"
 msgstr "Inget sparat nätverk inom räckhåll"
 
 #, c-format
-#: net.cpp:483
+#: net.cpp:492
 msgid "Connecting to %s..."
 msgstr "Ansluter till %s..."
 
-#: net.cpp:523
+#: net.cpp:532
 msgid "Connection lost - reconnecting..."
 msgstr "Anslutningen bröts - ansluter igen..."
 
 #, c-format
-#: net.cpp:529
+#: net.cpp:538
 msgid "Could not connect: %s (reason %u)"
 msgstr "Kunde inte ansluta: %s (orsak %u)"
 
-#: net.cpp:538
+#: net.cpp:547
 msgid "Connect to WiFi first"
 msgstr "Anslut till WiFi först"
 
-#: power.cpp:194
+#: power.cpp:214
 msgid "Battery empty - switching off"
 msgstr "Batteriet tomt - stänger av"
 
-#: power.cpp:222
+#: power.cpp:242
 msgid "Switching off"
 msgstr "Stänger av"
 
 #, c-format
-#: power.cpp:313
+#: power.cpp:334
 msgid "Running on battery  -  %d%%  (%.2f V)"
 msgstr "Går på batteri  -  %d%%  (%.2f V)"
 
@@ -390,7 +390,7 @@ msgstr "Loggar till %s"
 msgid "Could not create %s"
 msgstr "Kunde inte skapa %s"
 
-#: state.cpp:70 ui_weather.cpp:22 ui_weather.cpp:145 web_page.h:267
+#: state.cpp:70 ui_weather.cpp:58 ui_weather.cpp:215 web_page.h:291
 msgid "No location set"
 msgstr "Ingen plats vald"
 
@@ -474,11 +474,15 @@ msgstr "Åska och hagel"
 msgid "Unknown"
 msgstr "Okänt"
 
+#: state.cpp:245
+msgid "N NE E SE S SW W NW"
+msgstr "N NO O SO S SV V NV"
+
 #: ui_common.cpp:322
 msgid "starting..."
 msgstr "startar..."
 
-#: ui_common.cpp:362 ui_settings.cpp:894 web_page.h:258
+#: ui_common.cpp:362 ui_settings.cpp:894 web_page.h:281
 msgid "Power"
 msgstr "Energi"
 
@@ -486,11 +490,11 @@ msgstr "Energi"
 msgid "Temperature"
 msgstr "Temperatur"
 
-#: ui_common.cpp:364 web_page.h:268 web_page.h:268
+#: ui_common.cpp:364 web_page.h:292 web_page.h:292
 msgid "Weather"
 msgstr "Väder"
 
-#: ui_history.cpp:24 web_page.h:191
+#: ui_history.cpp:24 web_page.h:214
 msgid "now"
 msgstr "nu"
 
@@ -498,7 +502,7 @@ msgstr "nu"
 msgid "Last 7 days"
 msgstr "Senaste 7 dagarna"
 
-#: ui_history.cpp:50 web_page.h:181 web_page.h:273
+#: ui_history.cpp:50 web_page.h:204 web_page.h:297
 msgid "Last 24 hours"
 msgstr "Senaste 24 timmarna"
 
@@ -527,12 +531,12 @@ msgstr "24 timmar"
 msgid "7 days"
 msgstr "7 dagar"
 
-#: ui_history.cpp:146 ui_home.cpp:299 ui_home.cpp:305 web_page.h:192
-#: web_page.h:275
+#: ui_history.cpp:146 ui_home.cpp:320 ui_home.cpp:326 web_page.h:215
+#: web_page.h:299
 msgid "Solar"
 msgstr "Sol"
 
-#: ui_history.cpp:148 web_page.h:192 web_page.h:275
+#: ui_history.cpp:148 web_page.h:215 web_page.h:299
 msgid "Consumption"
 msgstr "Förbrukning"
 
@@ -540,20 +544,20 @@ msgstr "Förbrukning"
 msgid "Battery now"
 msgstr "Batteri nu"
 
-#: ui_home.cpp:265 ui_home.cpp:306
+#: ui_home.cpp:286 ui_home.cpp:327
 msgid "No data"
 msgstr "Ingen data"
 
-#: ui_home.cpp:281
+#: ui_home.cpp:302
 msgid "Time To Go"
 msgstr "Tid kvar"
 
-#: ui_home.cpp:290 ui_power.cpp:409 web_page.h:232
+#: ui_home.cpp:311 ui_power.cpp:409 web_page.h:255
 msgid "Charging"
 msgstr "Laddar"
 
 #, c-format
-#: ui_home.cpp:300 ui_power.cpp:342
+#: ui_home.cpp:321 ui_power.cpp:342
 msgid "Today %.2f kWh"
 msgstr "Idag %.2f kWh"
 
@@ -573,11 +577,11 @@ msgstr "Landström"
 msgid "Inverter"
 msgstr "Växelriktare"
 
-#: ui_power.cpp:156 ui_power.cpp:424 web_page.h:243 web_page.h:275
+#: ui_power.cpp:156 ui_power.cpp:424 web_page.h:266 web_page.h:299
 msgid "Battery"
 msgstr "Batteri"
 
-#: ui_power.cpp:157 web_page.h:247
+#: ui_power.cpp:157 web_page.h:270
 msgid "DC loads"
 msgstr "DC-förbrukare"
 
@@ -612,7 +616,7 @@ msgstr "In %.2f V"
 msgid "%dh %02dm left"
 msgstr "%dh %02dm kvar"
 
-#: ui_power.cpp:434 web_page.h:237
+#: ui_power.cpp:434 web_page.h:260
 msgid "No battery monitor"
 msgstr "Ingen batterimonitor"
 
@@ -625,19 +629,19 @@ msgstr "%.0f VA"
 msgid "ECO (search)"
 msgstr "ECO (söker)"
 
-#: ui_power.cpp:482 web.cpp:574
+#: ui_power.cpp:482 web.cpp:586
 msgid "Calc. excl. DC-DC, incl. inv."
 msgstr "Beräknat, utan DC-DC, med växelr."
 
-#: ui_power.cpp:483 web.cpp:575
+#: ui_power.cpp:483 web.cpp:587
 msgid "Calculated, excl. DC-DC"
 msgstr "Beräknat, utan DC-DC"
 
-#: ui_power.cpp:484 web.cpp:576
+#: ui_power.cpp:484 web.cpp:588
 msgid "Calculated, incl. inverter"
 msgstr "Beräknat, med växelriktare"
 
-#: ui_power.cpp:485 web.cpp:577
+#: ui_power.cpp:485 web.cpp:589
 msgid "Calculated"
 msgstr "Beräknat"
 
@@ -1006,7 +1010,7 @@ msgstr "Språk"
 msgid "Language on the display. The board restarts to change it."
 msgstr "Språk på skärmen. Kortet startar om för att byta."
 
-#: ui_settings.cpp:823 web_page.h:252
+#: ui_settings.cpp:823 web_page.h:275
 msgid "Display"
 msgstr "Skärm"
 
@@ -1174,7 +1178,7 @@ msgstr "Logga minne, processor och batteri"
 msgid "Off: only faults (errors and warnings) are written to USB serial. The log on the web page (/log) and on the SD card always gets everything."
 msgstr "Av: bara problem (fel och varningar) skrivs till USB-serieporten. Loggen på webbsidan (/log) och på SD-kortet får alltid allt."
 
-#: ui_settings.cpp:979 web_page.h:287
+#: ui_settings.cpp:979 web_page.h:311
 msgid "About"
 msgstr "Om"
 
@@ -1263,11 +1267,11 @@ msgstr ""
 "%s\n"
 "%s  -  OK (%d dBm)"
 
-#: ui_weather.cpp:31
+#: ui_weather.cpp:74
 msgid "Loading weather..."
 msgstr "Hämtar väder..."
 
-#: ui_weather.cpp:31
+#: ui_weather.cpp:74
 msgid ""
 "Set a location\n"
 "in Settings"
@@ -1275,28 +1279,32 @@ msgstr ""
 "Välj en plats\n"
 "i Inställningar"
 
-#: ui_weather.cpp:63
+#: ui_weather.cpp:99 web.cpp:442
+msgid "Today"
+msgstr "Idag"
+
+#: ui_weather.cpp:112
 msgid "Refresh"
 msgstr "Uppdatera"
 
-#: ui_weather.cpp:66
+#: ui_weather.cpp:115
 msgid "Updating weather..."
 msgstr "Hämtar väder..."
 
 #, c-format
-#: ui_weather.cpp:81
-msgid "Feels %.1f°   Humidity %d%%   Wind %.1f m/s"
-msgstr "Känns som %.1f°   Fukt %d%%   Vind %.1f m/s"
+#: ui_weather.cpp:145
+msgid "Feels %.1f°"
+msgstr "Känns som %.1f°"
 
-#: ui_weather.cpp:95
+#: ui_weather.cpp:166
 msgid "Updated %H:%M"
 msgstr "Uppdaterad %H:%M"
 
-#: ui_weather.cpp:104
+#: ui_weather.cpp:175
 msgid "Waiting for time sync"
 msgstr "Väntar på tidssynkronisering"
 
-#: ui_weather.cpp:115
+#: ui_weather.cpp:186
 msgid "(UTC)"
 msgstr "(UTC)"
 
@@ -1480,179 +1488,179 @@ msgstr "För många försök - vänta en stund"
 msgid "Wrong password"
 msgstr "Fel lösenord"
 
-#: web.cpp:640
+#: web.cpp:652
 msgid "(log is empty)"
 msgstr "(loggen är tom)"
 
-#: web.cpp:651
+#: web.cpp:663
 msgid "No card mounted (Settings -> SD card)"
 msgstr "Inget kort monterat (Inställningar -> SD-kort)"
 
-#: web.cpp:678
+#: web.cpp:690
 msgid "Files on the card"
 msgstr "Filer på kortet"
 
-#: web.cpp:692
+#: web.cpp:704
 msgid "back"
 msgstr "tillbaka"
 
-#: web_page.h:168 web_page.h:305
+#: web_page.h:191 web_page.h:329
 msgid "Update"
 msgstr "Uppdatera"
 
-#: web_page.h:169
+#: web_page.h:192
 msgid "No answer, retrying"
 msgstr "Inget svar, försöker igen"
 
-#: web_page.h:169
+#: web_page.h:192
 msgid "Connecting…"
 msgstr "Ansluter…"
 
 #, c-format
-#: web_page.h:171
+#: web_page.h:194
 msgid "Offline · data %s old"
 msgstr "Offline · data %s gammal"
 
-#: web_page.h:172
+#: web_page.h:195
 msgid "Connected"
 msgstr "Ansluten"
 
-#: web_page.h:192
+#: web_page.h:215
 msgid "Battery (%)"
 msgstr "Batteri (%)"
 
 #, c-format
-#: web_page.h:192
+#: web_page.h:215
 msgid "Max %s Wh per hour"
 msgstr "Max %s Wh per timme"
 
 #, c-format
-#: web_page.h:214
+#: web_page.h:237
 msgid "In %s V"
 msgstr "In %s V"
 
 #, c-format
-#: web_page.h:217
+#: web_page.h:240
 msgid "Today %s kWh"
 msgstr "Idag %s kWh"
 
-#: web_page.h:226
+#: web_page.h:249
 msgid "No Victron devices added"
 msgstr "Inga Victron-enheter tillagda"
 
 #, c-format
-#: web_page.h:232
+#: web_page.h:255
 msgid "%s left"
 msgstr "%s kvar"
 
 #, c-format
-#: web_page.h:265
+#: web_page.h:288
 msgid "H %s° · L %s°"
 msgstr "Max %s° · Min %s°"
 
 #, c-format
-#: web_page.h:265
+#: web_page.h:288
 msgid "Feels %s°"
 msgstr "Känns som %s°"
 
 #, c-format
-#: web_page.h:265
-msgid "humidity %s"
-msgstr "luftfuktighet %s"
-
-#, c-format
-#: web_page.h:265
+#: web_page.h:289
 msgid "wind %s m/s"
 msgstr "vind %s m/s"
 
-#: web_page.h:267
+#, c-format
+#: web_page.h:289
+msgid "humidity %s"
+msgstr "luftfuktighet %s"
+
+#: web_page.h:291
 msgid "Loading weather…"
 msgstr "Hämtar väder…"
 
-#: web_page.h:268
+#: web_page.h:292
 msgid "Temperatures"
 msgstr "Temperaturer"
 
-#: web_page.h:277
+#: web_page.h:301
 msgid "Last 10 minutes"
 msgstr "Senaste 10 minuterna"
 
-#: web_page.h:282
+#: web_page.h:306
 msgid "Board battery"
 msgstr "Kortets batteri"
 
-#: web_page.h:282
+#: web_page.h:306
 msgid "charging or full"
 msgstr "laddar eller fullt"
 
-#: web_page.h:282
+#: web_page.h:306
 msgid "running on battery"
 msgstr "går på batteri"
 
-#: web_page.h:282
+#: web_page.h:306
 msgid "on external power"
 msgstr "på extern ström"
 
-#: web_page.h:285
+#: web_page.h:309
 msgid "every 30 s"
 msgstr "var 30:e s"
 
-#: web_page.h:285
+#: web_page.h:309
 msgid "every 2 minutes"
 msgstr "varannan minut"
 
-#: web_page.h:286
+#: web_page.h:310
 msgid "log"
 msgstr "logg"
 
-#: web_page.h:286
+#: web_page.h:310
 msgid "files"
 msgstr "filer"
 
-#: web_page.h:286
+#: web_page.h:310
 msgid "Log out"
 msgstr "Logga ut"
 
-#: web_page.h:288
+#: web_page.h:312
 msgid "Updates"
 msgstr "Uppdatering"
 
 #, c-format
-#: web_page.h:288
+#: web_page.h:312
 msgid "Updated %s"
 msgstr "Uppdaterad %s"
 
-#: web_page.h:288
+#: web_page.h:312
 msgid "Every 30 s while the page is in use, every 2 minutes after 2 minutes without use. Update fetches at once."
 msgstr "Var 30:e s medan sidan används, varannan minut efter 2 minuter utan användning. Uppdatera hämtar direkt."
 
-#: web_page.h:289
+#: web_page.h:313
 msgid "Board"
 msgstr "Enhet"
 
 #, c-format
-#: web_page.h:289
+#: web_page.h:313
 msgid "up %s"
 msgstr "igång %s"
 
-#: web_page.h:290
+#: web_page.h:314
 msgid "Source"
 msgstr "Källkod"
 
-#: web_page.h:291
+#: web_page.h:315
 msgid "License"
 msgstr "Licens"
 
-#: web_page.h:291
+#: web_page.h:315
 msgid "Written with the help of Claude (Anthropic)"
 msgstr "Skriven med hjälp av Claude (Anthropic)"
 
 #, c-format
-#: web_page.h:294
+#: web_page.h:318
 msgid "%s days"
 msgstr "%s dagar"
 
 #, c-format
-#: web_page.h:303
+#: web_page.h:327
 msgid "Values from %s, loading…"
 msgstr "Värden från %s, hämtar…"

@@ -1,4 +1,4 @@
-// esp32-s3-ws4-caravan-mini v1.1.0
+// esp32-s3-ws4-caravan-mini v1.2.0
 /*
  * esp32-s3-ws4-caravan-mini
  * Caravan display for the Waveshare ESP32-S3-Touch-LCD-4 (V4, CH32V003 IO expander):
