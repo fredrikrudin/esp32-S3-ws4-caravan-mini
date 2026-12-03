@@ -1,4 +1,4 @@
-# esp32-s3-ws4-caravan-mini v1.2.0
+# esp32-s3-ws4-caravan-mini v1.2.1
 # Swedish translation of the esp32-s3-ws4-caravan-mini display.
 # Edit with Poedit, then run: python3 tools/i18n.py build
 msgid ""
@@ -240,7 +240,7 @@ msgid "Scanning..."
 msgstr "Söker..."
 
 #, c-format
-#: net.cpp:139 net.cpp:512
+#: net.cpp:139 net.cpp:513
 msgid ""
 "Connected to %s\n"
 "IP %s"
@@ -282,58 +282,62 @@ msgstr "Hittades inte: %s"
 msgid "Location: %s"
 msgstr "Plats: %s"
 
-#: net.cpp:410
+#: net.cpp:411
 msgid "no answer"
 msgstr "inget svar"
 
-#: net.cpp:411
+#: net.cpp:412
 msgid "network not found"
 msgstr "nätverket hittades inte"
 
-#: net.cpp:414
+#: net.cpp:415
 msgid "wrong password or handshake timeout"
 msgstr "fel lösenord eller tidsgräns vid inloggning"
 
-#: net.cpp:417
+#: net.cpp:418
 msgid "weak signal / timeout"
 msgstr "svag signal / tidsgräns"
 
-#: net.cpp:419
+#: net.cpp:420
 msgid "router refused the connection"
 msgstr "routern nekade anslutningen"
 
-#: net.cpp:469
+#: net.cpp:470
 msgid "No remembered network in range"
 msgstr "Inget sparat nätverk inom räckhåll"
 
 #, c-format
-#: net.cpp:492
+#: net.cpp:493
 msgid "Connecting to %s..."
 msgstr "Ansluter till %s..."
 
-#: net.cpp:532
+#: net.cpp:533
+msgid "Off while running on the battery"
+msgstr "Av medan enheten går på batteriet"
+
+#: net.cpp:536
 msgid "Connection lost - reconnecting..."
 msgstr "Anslutningen bröts - ansluter igen..."
 
 #, c-format
-#: net.cpp:538
+#: net.cpp:542
 msgid "Could not connect: %s (reason %u)"
 msgstr "Kunde inte ansluta: %s (orsak %u)"
 
-#: net.cpp:547
+#: net.cpp:551
 msgid "Connect to WiFi first"
 msgstr "Anslut till WiFi först"
 
-#: power.cpp:214
+#: power.cpp:215
 msgid "Battery empty - switching off"
 msgstr "Batteriet tomt - stänger av"
 
-#: power.cpp:242
+#: power.cpp:243
 msgid "Switching off"
 msgstr "Stänger av"
 
 #, c-format
-#: power.cpp:334
+#: power.cpp:347
 msgid "Running on battery  -  %d%%  (%.2f V)"
 msgstr "Går på batteri  -  %d%%  (%.2f V)"
 
@@ -394,87 +398,87 @@ msgstr "Kunde inte skapa %s"
 msgid "No location set"
 msgstr "Ingen plats vald"
 
-#: state.cpp:157
+#: state.cpp:158
 msgid "Clear sky"
 msgstr "Klart"
 
-#: state.cpp:158
+#: state.cpp:159
 msgid "Mainly clear"
 msgstr "Mestadels klart"
 
-#: state.cpp:159
+#: state.cpp:160
 msgid "Partly cloudy"
 msgstr "Halvklart"
 
-#: state.cpp:160
+#: state.cpp:161
 msgid "Overcast"
 msgstr "Mulet"
 
-#: state.cpp:161
+#: state.cpp:162
 msgid "Fog"
 msgstr "Dimma"
 
-#: state.cpp:162
+#: state.cpp:163
 msgid "Drizzle"
 msgstr "Duggregn"
 
-#: state.cpp:163
+#: state.cpp:164
 msgid "Freezing drizzle"
 msgstr "Underkylt duggregn"
 
-#: state.cpp:164
+#: state.cpp:165
 msgid "Light rain"
 msgstr "Lätt regn"
 
-#: state.cpp:165
+#: state.cpp:166
 msgid "Rain"
 msgstr "Regn"
 
-#: state.cpp:166
+#: state.cpp:167
 msgid "Heavy rain"
 msgstr "Kraftigt regn"
 
-#: state.cpp:167
+#: state.cpp:168
 msgid "Freezing rain"
 msgstr "Underkylt regn"
 
-#: state.cpp:168
+#: state.cpp:169
 msgid "Light snow"
 msgstr "Lätt snöfall"
 
-#: state.cpp:169
+#: state.cpp:170
 msgid "Snow"
 msgstr "Snöfall"
 
-#: state.cpp:170
+#: state.cpp:171
 msgid "Heavy snow"
 msgstr "Kraftigt snöfall"
 
-#: state.cpp:171
+#: state.cpp:172
 msgid "Snow grains"
 msgstr "Kornsnö"
 
-#: state.cpp:172
+#: state.cpp:173
 msgid "Showers"
 msgstr "Regnskurar"
 
-#: state.cpp:173
+#: state.cpp:174
 msgid "Snow showers"
 msgstr "Snöbyar"
 
-#: state.cpp:174
+#: state.cpp:175
 msgid "Thunderstorm"
 msgstr "Åska"
 
-#: state.cpp:175
+#: state.cpp:176
 msgid "Thunder + hail"
 msgstr "Åska och hagel"
 
-#: state.cpp:176 victron.cpp:68
+#: state.cpp:177 victron.cpp:68
 msgid "Unknown"
 msgstr "Okänt"
 
-#: state.cpp:245
+#: state.cpp:246
 msgid "N NE E SE S SW W NW"
 msgstr "N NO O SO S SV V NV"
 
@@ -482,7 +486,7 @@ msgstr "N NO O SO S SV V NV"
 msgid "starting..."
 msgstr "startar..."
 
-#: ui_common.cpp:362 ui_settings.cpp:894 web_page.h:281
+#: ui_common.cpp:362 ui_settings.cpp:896 web_page.h:281
 msgid "Power"
 msgstr "Energi"
 
@@ -740,7 +744,7 @@ msgstr "%sRuuvi %s   %.1f°"
 msgid "%sRuuvi %s"
 msgstr "%sRuuvi %s"
 
-#: ui_settings.cpp:296 ui_settings.cpp:772 ui_victron_settings.cpp:169 ui_victron_settings.cpp:248
+#: ui_settings.cpp:296 ui_settings.cpp:774 ui_victron_settings.cpp:169 ui_victron_settings.cpp:248
 msgid "Searching..."
 msgstr "Söker..."
 
@@ -819,40 +823,40 @@ msgid "Battery mode off: the board keeps running normally until the cell is flat
 msgstr "Batteriläge av: kortet går som vanligt tills cellen är tom."
 
 #, c-format
-#: ui_settings.cpp:455
+#: ui_settings.cpp:457
 msgid "Battery: warning below %d%%, alarm below %d%%%s"
 msgstr "Batteri: varning under %d%%, larm under %d%%%s"
 
-#: ui_settings.cpp:456
+#: ui_settings.cpp:458
 msgid "Wind warning off"
 msgstr "Vindvarning av"
 
 #, c-format
-#: ui_settings.cpp:459
+#: ui_settings.cpp:461
 msgid "Wind warning at %d m/s"
 msgstr "Vindvarning vid %d m/s"
 
-#: ui_settings.cpp:508 ui_settings.cpp:796 ui_victron_settings.cpp:199
+#: ui_settings.cpp:510 ui_settings.cpp:798 ui_victron_settings.cpp:199
 msgid "Cancel"
 msgstr "Avbryt"
 
-#: ui_settings.cpp:508
+#: ui_settings.cpp:510
 msgid "Yes"
 msgstr "Ja"
 
-#: ui_settings.cpp:573 ui_settings.cpp:994
+#: ui_settings.cpp:575 ui_settings.cpp:996
 msgid "Restart"
 msgstr "Starta om"
 
-#: ui_settings.cpp:573
+#: ui_settings.cpp:575
 msgid "Restart the board now?"
 msgstr "Starta om kortet nu?"
 
-#: ui_settings.cpp:577 ui_settings.cpp:995
+#: ui_settings.cpp:579 ui_settings.cpp:997
 msgid "Shut down"
 msgstr "Stäng av"
 
-#: ui_settings.cpp:577
+#: ui_settings.cpp:579
 msgid ""
 "Switch the display off?\n"
 "\n"
@@ -862,11 +866,11 @@ msgstr ""
 "\n"
 "Kortet går i viloläge och startar bara igen med reset-knappen (eller om strömmen bryts)."
 
-#: ui_settings.cpp:581 ui_settings.cpp:996
+#: ui_settings.cpp:583 ui_settings.cpp:998
 msgid "Full reset"
 msgstr "Fabriksåterställning"
 
-#: ui_settings.cpp:582
+#: ui_settings.cpp:584
 msgid ""
 "Erase every setting?\n"
 "\n"
@@ -877,7 +881,7 @@ msgstr ""
 "WiFi, väderplats, RuuviTags, Victron-enheter och nycklar och webblösenordet försvinner. Kortet startar om efteråt."
 
 #, c-format
-#: ui_settings.cpp:591
+#: ui_settings.cpp:593
 msgid ""
 "%s\n"
 "%s, %u kB"
@@ -885,184 +889,184 @@ msgstr ""
 "%s\n"
 "%s, %u kB"
 
-#: ui_settings.cpp:594
+#: ui_settings.cpp:596
 msgid "Insert a card and tap Mount."
 msgstr "Sätt i ett kort och tryck på Montera."
 
-#: ui_settings.cpp:594
+#: ui_settings.cpp:596
 msgid "The log is kept in memory and readable at /log."
 msgstr "Loggen hålls i minnet och kan läsas på /log."
 
-#: ui_settings.cpp:599
+#: ui_settings.cpp:601
 msgid "Already mounted"
 msgstr "Redan monterat"
 
 #, c-format
-#: ui_settings.cpp:618
+#: ui_settings.cpp:620
 msgid "Deleted %d old log file(s)"
 msgstr "Tog bort %d gamla loggfiler"
 
-#: ui_settings.cpp:638
+#: ui_settings.cpp:640
 msgid "Measurements are not being logged."
 msgstr "Mätvärden loggas inte."
 
-#: ui_settings.cpp:656
+#: ui_settings.cpp:658
 msgid "Settings saved to /settings.json"
 msgstr "Inställningarna sparade i /settings.json"
 
-#: ui_settings.cpp:656
+#: ui_settings.cpp:658
 msgid "Backup failed - is a card inserted?"
 msgstr "Säkerhetskopian misslyckades - sitter det ett kort i?"
 
-#: ui_settings.cpp:662
+#: ui_settings.cpp:664
 msgid "Settings restored - restarting..."
 msgstr "Inställningarna återställda - startar om..."
 
-#: ui_settings.cpp:667
+#: ui_settings.cpp:669
 msgid "Restore failed - no /settings.json on the card?"
 msgstr "Återställningen misslyckades - saknas /settings.json på kortet?"
 
-#: ui_settings.cpp:699 ui_settings.cpp:719
+#: ui_settings.cpp:701 ui_settings.cpp:721
 msgid "Connect"
 msgstr "Anslut"
 
-#: ui_settings.cpp:700
+#: ui_settings.cpp:702
 msgid "Sensors"
 msgstr "Givare"
 
-#: ui_settings.cpp:701
+#: ui_settings.cpp:703
 msgid "Device"
 msgstr "Enhet"
 
-#: ui_settings.cpp:704
+#: ui_settings.cpp:706
 msgid "WiFi"
 msgstr "WiFi"
 
-#: ui_settings.cpp:710
+#: ui_settings.cpp:712
 msgid "Scan"
 msgstr "Sök"
 
-#: ui_settings.cpp:713 web.cpp:212
+#: ui_settings.cpp:715 web.cpp:212
 msgid "Password"
 msgstr "Lösenord"
 
-#: ui_settings.cpp:720
+#: ui_settings.cpp:722
 msgid "Leave"
 msgstr "Lämna"
 
-#: ui_settings.cpp:731
+#: ui_settings.cpp:733
 msgid "Web page"
 msgstr "Webbsida"
 
-#: ui_settings.cpp:737
+#: ui_settings.cpp:739
 msgid "Name of the page"
 msgstr "Sidans namn"
 
-#: ui_settings.cpp:742
+#: ui_settings.cpp:744
 msgid "Run the web server"
 msgstr "Kör webbservern"
 
-#: ui_settings.cpp:745
+#: ui_settings.cpp:747
 msgid "Password (empty = no login)"
 msgstr "Lösenord (tomt = ingen inloggning)"
 
-#: ui_settings.cpp:750 ui_settings.cpp:793 ui_victron_settings.cpp:196
+#: ui_settings.cpp:752 ui_settings.cpp:795 ui_victron_settings.cpp:196
 msgid "Save"
 msgstr "Spara"
 
-#: ui_settings.cpp:754
+#: ui_settings.cpp:756
 msgid "Weather location"
 msgstr "Plats för väder"
 
-#: ui_settings.cpp:756
+#: ui_settings.cpp:758
 msgid "City (or City, Country)"
 msgstr "Ort (eller Ort, Land)"
 
-#: ui_settings.cpp:759
+#: ui_settings.cpp:761
 msgid "Set"
 msgstr "Välj"
 
-#: ui_settings.cpp:766
+#: ui_settings.cpp:768
 msgid "Temperature (RuuviTags)"
 msgstr "Temperatur (RuuviTags)"
 
-#: ui_settings.cpp:767
+#: ui_settings.cpp:769
 msgid "Read RuuviTags"
 msgstr "Läs RuuviTags"
 
-#: ui_settings.cpp:773 ui_victron_settings.cpp:170
+#: ui_settings.cpp:775 ui_victron_settings.cpp:170
 msgid "Add"
 msgstr "Lägg till"
 
-#: ui_settings.cpp:789
+#: ui_settings.cpp:791
 msgid "Name, e.g. Inside"
 msgstr "Namn, t.ex. Inne"
 
-#: ui_settings.cpp:794 ui_victron_settings.cpp:197
+#: ui_settings.cpp:796 ui_victron_settings.cpp:197
 msgid "Delete"
 msgstr "Ta bort"
 
-#: ui_settings.cpp:808
+#: ui_settings.cpp:810
 msgid "Language"
 msgstr "Språk"
 
-#: ui_settings.cpp:813
+#: ui_settings.cpp:815
 msgid "Language on the display. The board restarts to change it."
 msgstr "Språk på skärmen. Kortet startar om för att byta."
 
-#: ui_settings.cpp:823 web_page.h:275
+#: ui_settings.cpp:825 web_page.h:275
 msgid "Display"
 msgstr "Skärm"
 
-#: ui_settings.cpp:831
+#: ui_settings.cpp:833
 msgid "Sensor scan interval"
 msgstr "Avläsningsintervall för givare"
 
-#: ui_settings.cpp:835
+#: ui_settings.cpp:837
 msgid "Scan now"
 msgstr "Sök nu"
 
-#: ui_settings.cpp:841
+#: ui_settings.cpp:843
 msgid "Every 10 s while Settings is open, so new devices show up."
 msgstr "Var 10:e s medan Inställningar är öppet, så att nya enheter syns."
 
-#: ui_settings.cpp:845
+#: ui_settings.cpp:847
 msgid "SD card"
 msgstr "SD-kort"
 
-#: ui_settings.cpp:846
+#: ui_settings.cpp:848
 msgid "Write the log to the card"
 msgstr "Skriv loggen till kortet"
 
-#: ui_settings.cpp:853
+#: ui_settings.cpp:855
 msgid "Mount"
 msgstr "Montera"
 
-#: ui_settings.cpp:854
+#: ui_settings.cpp:856
 msgid "Eject"
 msgstr "Mata ut"
 
-#: ui_settings.cpp:858
+#: ui_settings.cpp:860
 msgid "Probe card"
 msgstr "Testa kortet"
 
-#: ui_settings.cpp:862
+#: ui_settings.cpp:864
 msgid "New log"
 msgstr "Ny logg"
 
-#: ui_settings.cpp:863
+#: ui_settings.cpp:865
 msgid "Delete old logs"
 msgstr "Ta bort gamla loggar"
 
-#: ui_settings.cpp:867
+#: ui_settings.cpp:869
 msgid "Log measurements to /data.csv"
 msgstr "Logga mätvärden till /data.csv"
 
-#: ui_settings.cpp:869
+#: ui_settings.cpp:871
 msgid "Every"
 msgstr "Var"
 
-#: ui_settings.cpp:871
+#: ui_settings.cpp:873
 msgid ""
 "1 min\n"
 "5 min\n"
@@ -1074,119 +1078,119 @@ msgstr ""
 "15 min\n"
 "60 min"
 
-#: ui_settings.cpp:884
+#: ui_settings.cpp:886
 msgid "Back up settings"
 msgstr "Säkerhetskopiera"
 
-#: ui_settings.cpp:885
+#: ui_settings.cpp:887
 msgid "Restore"
 msgstr "Återställ"
 
-#: ui_settings.cpp:890
+#: ui_settings.cpp:892
 msgid "Eject before pulling the card out. Files can be downloaded from the web page under /files. The backup contains WiFi and Victron keys, so keep the card safe. Restoring restarts the board."
 msgstr "Mata ut innan kortet tas ur. Filerna kan laddas ner från webbsidan under /files. Säkerhetskopian innehåller WiFi- och Victron-nycklar, så förvara kortet säkert. Återställning startar om kortet."
 
-#: ui_settings.cpp:900
+#: ui_settings.cpp:902
 msgid "Check battery"
 msgstr "Kontrollera batteri"
 
-#: ui_settings.cpp:902
+#: ui_settings.cpp:904
 msgid "Keep running on the battery when power is lost"
 msgstr "Fortsätt på batteriet när strömmen försvinner"
 
-#: ui_settings.cpp:906
+#: ui_settings.cpp:908
 msgid "Shut down at"
 msgstr "Stäng av vid"
 
-#: ui_settings.cpp:912
+#: ui_settings.cpp:914
 msgid "The CPU always runs at full speed (slowing it froze the display). WiFi modem sleep is used only while the web server is off. Tabs that are not on screen are not redrawn."
 msgstr "Processorn går alltid på full fart (att sakta ner den frös skärmen). WiFi-modemets viloläge används bara när webbservern är avstängd. Flikar som inte visas ritas inte om."
 
-#: ui_settings.cpp:915
+#: ui_settings.cpp:917
 msgid "Starting screen"
 msgstr "Startskärm"
 
-#: ui_settings.cpp:919
+#: ui_settings.cpp:921
 msgid "Shown while the board starts. Set the time to 0 to skip it."
 msgstr "Visas medan kortet startar. Sätt tiden till 0 för att hoppa över den."
 
-#: ui_settings.cpp:922
+#: ui_settings.cpp:924
 msgid "Text"
 msgstr "Text"
 
-#: ui_settings.cpp:937
+#: ui_settings.cpp:939
 msgid "Red"
 msgstr "Röd"
 
-#: ui_settings.cpp:939
+#: ui_settings.cpp:941
 msgid "Green"
 msgstr "Grön"
 
-#: ui_settings.cpp:941
+#: ui_settings.cpp:943
 msgid "Blue"
 msgstr "Blå"
 
-#: ui_settings.cpp:943
+#: ui_settings.cpp:945
 msgid "Seconds shown"
 msgstr "Sekunder som den visas"
 
-#: ui_settings.cpp:947
+#: ui_settings.cpp:949
 msgid "Alarms"
 msgstr "Larm"
 
-#: ui_settings.cpp:948
+#: ui_settings.cpp:950
 msgid "Show warnings and alarms"
 msgstr "Visa varningar och larm"
 
-#: ui_settings.cpp:949
+#: ui_settings.cpp:951
 msgid "A new alarm wakes the screen"
 msgstr "Ett nytt larm väcker skärmen"
 
-#: ui_settings.cpp:950
+#: ui_settings.cpp:952
 msgid "Warn when the SD card is missing"
 msgstr "Varna när SD-kortet saknas"
 
-#: ui_settings.cpp:954
+#: ui_settings.cpp:956
 msgid "Temperatures are never alarmed on: the caravan may be left unheated and a tag can sit outside or in a fridge."
 msgstr "Temperaturer larmar aldrig: husvagnen kan stå ouppvärmd och en givare kan sitta ute eller i ett kylskåp."
 
-#: ui_settings.cpp:960
+#: ui_settings.cpp:962
 msgid "Battery warning %"
 msgstr "Batterivarning %"
 
-#: ui_settings.cpp:962
+#: ui_settings.cpp:964
 msgid "Battery alarm %"
 msgstr "Batterilarm %"
 
-#: ui_settings.cpp:964
+#: ui_settings.cpp:966
 msgid "Wind warning m/s (0 = off)"
 msgstr "Vindvarning m/s (0 = av)"
 
-#: ui_settings.cpp:969
+#: ui_settings.cpp:971
 msgid "Debug"
 msgstr "Felsökning"
 
-#: ui_settings.cpp:970
+#: ui_settings.cpp:972
 msgid "Serial monitor: log everything to USB serial"
 msgstr "Seriell monitor: logga allt till USB-serieporten"
 
-#: ui_settings.cpp:971
+#: ui_settings.cpp:973
 msgid "Log memory, CPU and battery"
 msgstr "Logga minne, processor och batteri"
 
-#: ui_settings.cpp:975
+#: ui_settings.cpp:977
 msgid "Off: only faults (errors and warnings) are written to USB serial. The log on the web page (/log) and on the SD card always gets everything."
 msgstr "Av: bara problem (fel och varningar) skrivs till USB-serieporten. Loggen på webbsidan (/log) och på SD-kortet får alltid allt."
 
-#: ui_settings.cpp:979 web_page.h:311
+#: ui_settings.cpp:981 web_page.h:311
 msgid "About"
 msgstr "Om"
 
-#: ui_settings.cpp:992
+#: ui_settings.cpp:994
 msgid "System"
 msgstr "System"
 
-#: ui_settings.cpp:1002
+#: ui_settings.cpp:1004
 msgid "Each asks for confirmation first. Back up your settings to the card before a full reset."
 msgstr "Var och en frågar först. Säkerhetskopiera inställningarna till kortet före en fabriksåterställning."
 

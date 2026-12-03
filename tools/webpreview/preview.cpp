@@ -1,4 +1,4 @@
-// esp32-s3-ws4-caravan-mini v1.2.0
+// esp32-s3-ws4-caravan-mini v1.2.1
 /* Web page preview: the real web server code with example data, on a PC.
    Open http://localhost:8080/ in a browser. */
 #include "app.h"
